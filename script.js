@@ -74,7 +74,7 @@ const DEV_STATUS = [
   ["Equipamento completo com peso", true, "7 peças, 5 materiais, carga, lentidão, aberturas e golpes mirados; esquiva no tabuleiro"],
   ["Magia só para humanos", true, "Classe Espiritualista para os outros povos; atributo Espírito; 8 elementos"],
   ["Vidas civis no log", true, "Ferreiro, comerciante, alquimista, padeiro, taverneiro, guarda e sacerdote, pelo talento"],
-  ["31 monstros e essências novos", true, "Variações elementais (oito elementos) e de jeitos próprios em todos os andares"],
+  ["31 monstros e essências de variação", true, "Variações elementais (oito elementos) e de jeitos próprios em todos os andares"],
   ["Andares 2-5 do Labirinto", false, "Bestiário existe, mapas ainda não"],
   ["Testado no Editor", false, "Nada foi aberto no Unity ainda: tudo compila com o compilador da Unity e as regras foram simuladas em console"],
   ["Atendentes com rotina", false, "Conversam, mas ficam parados na sala (não seguem a simulação); Loja, Castelo e Prisão sem sala"],
@@ -200,7 +200,7 @@ document.getElementById("bestiary-body").innerHTML = Object.keys(byFloor).sort((
   });
 })();
 
-const WIKI = {"cats": {"comecar": {"name": "Começar", "sections": [["lore", "Lore: a história do mundo"], ["tutorial-geral", "Como jogar: do primeiro dia ao primeiro mês"], ["tutorial-racas", "Jogando com cada raça"], ["tutorial-classes", "Jogando com cada classe"], ["tutorial-matriz", "Todos os caminhos: raça x classe"], ["tutorial-receitas", "A receita de cada classe: itens, essências e treino"], ["gameloop", "Como Jogar Agora"]]}, "personagem": {"name": "Personagem", "sections": [["races", "Raças"], ["perks-racas", "Perks de cada raça"], ["linhas-raciais", "Linhas raciais: contratos, tatuagens e caminhos"], ["linhas-inspiracoes", "Inspirações das linhas"], ["personagem2", "Linhas raciais: regras novas"], ["pillars", "Os 3 Pilares de Status"], ["substats-open", "Sub-status abertos (via essência)"], ["damage-model", "Filosofia de Dano: Corte, Osso e Sangramento"], ["leveling", "Leveling &amp; XP"], ["rank", "Sistema de Rank &amp; Power Budget"], ["aptidoes", "Talentos de ofício e de atributo"], ["proficiencia", "Proficiência e talento"], ["treinos", "Treinos: corpo e mente, um pouco por dia"], ["builds", "Builds por classe"], ["espiritos", "Magia só para humanos, espíritos para os outros"], ["needs", "Necessidades &amp; Sono"], ["expedicoes", "Expedições, necessidades, feridas e poções"], ["progression", "Sistemas do Jogador"]]}, "combate": {"name": "Combate e magia", "sections": [["combat", "Labirinto &amp; Combate"], ["tabuleiro", "Combate em tabuleiro"], ["proposta", "Combate por zonas, ofícios e minigames"], ["combate2", "Combate: golpes, esquiva, leitura e aliados"], ["ritmo", "Ritmo e leitura da batalha"], ["variacoes", "Monstros e essências novos"], ["magias", "Lista de magias"], ["cura-magia", "Cura, poção, cajado, magia e mana"], ["status-elementais", "Status elementais"], ["habilidades-elemento", "Habilidades de elemento"], ["dificuldade", "Dificuldade: povos a 75%, monstros +15%"], ["bestiary", "Bestiário — Andares 1 a 5"]]}, "itens": {"name": "Itens e equipamento", "sections": [["conteudo", "Conteúdo do jogo, em números"], ["itens-numerados", "Itens numerados: os especiais"], ["essencias", "Essências: lista completa"], ["itens-comuns", "Itens comuns"], ["pecas-monstros", "Peças de monstros (drops)"], ["equipamento", "Equipamento completo, peso e pontos fracos"], ["itens2", "Mochila, equipamento e drops"], ["livros-secretos", "Livros de habilidade secreta: qual livro dá o quê"]]}, "oficios": {"name": "Ofícios e comércio", "sections": [["oficios", "Ofícios: como jogar de ferreiro e dos outros"], ["oficios2", "Metais, ligas, ateliês e lojas"], ["comerciante", "O comerciante: certificado e revenda"], ["precos", "Preços médios e a economia do reino"], ["economia2", "Economia revisada"], ["agiota", "Agiotas e dívidas"]]}, "labirinto": {"name": "Labirinto", "sections": [["lab2", "Labirinto: caverna, luz, ruptura e grupo"], ["labirinto-vivo", "Labirinto vivo: conversa, grupo, morte e combate"], ["grupo-divisao", "Grupo: divisão de cristais, itens e essências"], ["calendario", "Calendário e relógios"], ["mapa-papel", "Mapa mental, papel e tinta"], ["habilidades-campo", "Habilidades de campo"], ["comercio-npc", "Comércio no Labirinto: sem mercado"], ["log2", "Modo Log: perigo e aposentadoria"]]}, "cidade": {"name": "Cidade e pessoas", "sections": [["city", "Cidade &amp; Distritos"], ["mundo-vivo", "O mundo vivo: 1000 pessoas, casas e o seu save"], ["cidade2", "Cidade: lugares, horários e pessoas"], ["quartos", "Taverna e hospedaria: alugar um quarto"], ["mestres", "Conversar e aprender com quem atende"], ["interiores", "Mapa, interiores e terrenos"], ["palavras", "Palavras-chave e respostas"], ["social", "Amizade, presentes e ajuda"], ["vidas-civis", "Vidas além da aventura"], ["livelihood", "Profissões &amp; Propriedades"], ["crime", "Crime, PK &amp; Investigação"]]}, "interface": {"name": "Interface", "sections": [["tela-deitada", "Jogo deitado: telas e controles"], ["ui", "Telas, caixas e botões"], ["controles", "Tamanho dos controles"], ["audio", "Som e música"]]}}};
+const WIKI = {"cats": {"comecar": {"name": "Começar", "sections": [["lore", "Lore: a história do mundo"], ["tutorial-geral", "Como jogar: do primeiro dia ao primeiro mês"], ["tutorial-racas", "Jogando com cada raça"], ["tutorial-classes", "Jogando com cada classe"], ["tutorial-matriz", "Todos os caminhos: raça x classe"], ["tutorial-receitas", "A receita de cada classe: itens, essências e treino"], ["gameloop", "Como Jogar Agora"]]}, "personagem": {"name": "Personagem", "sections": [["races", "Raças"], ["perks-racas", "Perks de cada raça"], ["linhas-raciais", "Linhas raciais: contratos, tatuagens e caminhos"], ["linhas-inspiracoes", "Inspirações das linhas"], ["personagem2", "Linhas raciais: regras novas"], ["pillars", "Os 3 Pilares de Status"], ["substats-open", "Sub-status abertos (via essência)"], ["damage-model", "Filosofia de Dano: Corte, Osso e Sangramento"], ["leveling", "Leveling &amp; XP"], ["rank", "Sistema de Rank &amp; Power Budget"], ["aptidoes", "Talentos de ofício e de atributo"], ["proficiencia", "Proficiência e talento"], ["treinos", "Treinos: corpo e mente, um pouco por dia"], ["builds", "Builds por classe"], ["espiritos", "Magia só para humanos, espíritos para os outros"], ["needs", "Necessidades &amp; Sono"], ["expedicoes", "Expedições, necessidades, feridas e poções"], ["progression", "Sistemas do Jogador"]]}, "combate": {"name": "Combate e magia", "sections": [["combat", "Labirinto &amp; Combate"], ["tabuleiro", "Combate em tabuleiro"], ["proposta", "Combate por zonas, ofícios e minigames"], ["combate2", "Combate: golpes, esquiva, leitura e aliados"], ["ritmo", "Ritmo e leitura da batalha"], ["variacoes", "Monstros e essências por andar"], ["magias", "Lista de magias"], ["cura-magia", "Cura, poção, cajado, magia e mana"], ["status-elementais", "Status elementais"], ["habilidades-elemento", "Habilidades de elemento"], ["dificuldade", "Dificuldade: povos a 75%, monstros +15%"], ["bestiary", "Bestiário — Andares 1 a 5"]]}, "itens": {"name": "Itens e equipamento", "sections": [["conteudo", "Conteúdo do jogo, em números"], ["itens-numerados", "Itens numerados: os especiais"], ["essencias", "Essências: lista completa"], ["itens-comuns", "Itens comuns"], ["pecas-monstros", "Peças de monstros (drops)"], ["equipamento", "Equipamento completo, peso e pontos fracos"], ["itens2", "Mochila, equipamento e drops"], ["livros-secretos", "Livros de habilidade secreta: qual livro dá o quê"]]}, "oficios": {"name": "Ofícios e comércio", "sections": [["oficios", "Ofícios: como jogar de ferreiro e dos outros"], ["oficios2", "Metais, ligas, ateliês e lojas"], ["comerciante", "O comerciante: certificado e revenda"], ["precos", "Preços médios e a economia do reino"], ["economia2", "Economia revisada"], ["agiota", "Agiotas e dívidas"]]}, "labirinto": {"name": "Labirinto", "sections": [["lab2", "Labirinto: caverna, luz, ruptura e grupo"], ["labirinto-vivo", "Labirinto vivo: conversa, grupo, morte e combate"], ["grupo-divisao", "Grupo: divisão de cristais, itens e essências"], ["calendario", "Calendário e relógios"], ["mapa-papel", "Mapa mental, papel e tinta"], ["habilidades-campo", "Habilidades de campo"], ["comercio-npc", "Comércio no Labirinto: sem mercado"], ["log2", "Modo Log: perigo e aposentadoria"]]}, "cidade": {"name": "Cidade e pessoas", "sections": [["city", "Cidade &amp; Distritos"], ["mundo-vivo", "O mundo vivo: 1000 pessoas, casas e o seu save"], ["cidade2", "Cidade: lugares, horários e pessoas"], ["quartos", "Taverna e hospedaria: alugar um quarto"], ["mestres", "Conversar e aprender com quem atende"], ["interiores", "Mapa, interiores e terrenos"], ["palavras", "Palavras-chave e respostas"], ["social", "Amizade, presentes e ajuda"], ["vidas-civis", "Vidas além da aventura"], ["livelihood", "Profissões &amp; Propriedades"], ["crime", "Crime, PK &amp; Investigação"]]}, "interface": {"name": "Interface", "sections": [["tela-deitada", "Jogo deitado: telas e controles"], ["ui", "Telas, caixas e botões"], ["controles", "Tamanho dos controles"], ["audio", "Som e música"]]}}};
 const secEls = Array.from(document.querySelectorAll('main > section[data-cat]'));
 const homeEl = document.getElementById('home'), bar = document.getElementById('catbar'), chips = document.getElementById('chips');
 let curCat = 'home', curSec = '';
@@ -247,6 +247,68 @@ menuBtn.onclick = () => toggleDrawer(!drawer.classList.contains('open'));
 scrim.onclick = () => toggleDrawer(false);
 addEventListener('keydown', e => { if (e.key === 'Escape') toggleDrawer(false); });
 addEventListener('popstate', fromHash);
+
+// ---- search the whole codex (hidden sections included), jump to the page and mark the words
+const sinput = document.getElementById('sinput'), sres = document.getElementById('sres'), sclear = document.getElementById('sclear');
+const fold = t => t.split('').map(c => { const d = c.normalize('NFD'); return d.length ? d.charAt(0) : c; }).join('').toLowerCase();
+const secTitle = {}; Object.keys(WIKI.cats).forEach(cid => WIKI.cats[cid].sections.forEach(([id, t]) => { secTitle[id] = [cid, t]; }));
+let sdocs = null;
+function buildIndex() {
+  sdocs = secEls.filter(el => secTitle[el.id]).map(el => { const txt = el.textContent.replace(/\s+/g, ' ').trim(); return { id: el.id, cat: secTitle[el.id][0], title: secTitle[el.id][1], txt: txt, f: fold(txt), ft: fold(secTitle[el.id][1]) }; });
+}
+function clearMarks() {
+  document.querySelectorAll('mark.sh').forEach(m => { const p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); });
+}
+function markTerms(root, terms) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.parentNode && !/^(SCRIPT|STYLE|MARK)$/.test(n.parentNode.nodeName) && n.nodeValue.trim()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  let first = null;
+  nodes.forEach(n => {
+    const f = fold(n.nodeValue); const hits = [];
+    terms.forEach(t => { let i = f.indexOf(t); while (i >= 0) { hits.push([i, i + t.length]); i = f.indexOf(t, i + t.length); } });
+    if (!hits.length) return;
+    hits.sort((x, y) => x[0] - y[0]);
+    const merged = []; hits.forEach(h => { const l = merged[merged.length - 1]; if (l && h[0] <= l[1]) l[1] = Math.max(l[1], h[1]); else merged.push(h.slice()); });
+    const frag = document.createDocumentFragment(); let pos = 0;
+    merged.forEach(([x, y]) => { if (x > pos) frag.appendChild(document.createTextNode(n.nodeValue.slice(pos, x))); const m = document.createElement('mark'); m.className = 'sh'; m.textContent = n.nodeValue.slice(x, y); frag.appendChild(m); if (!first) first = m; pos = y; });
+    if (pos < n.nodeValue.length) frag.appendChild(document.createTextNode(n.nodeValue.slice(pos)));
+    n.parentNode.replaceChild(frag, n);
+  });
+  return first;
+}
+function runSearch() {
+  const q = fold(sinput.value.trim()); sclear.style.display = sinput.value ? 'block' : 'none';
+  sres.innerHTML = '';
+  if (q.length < 2) { sres.style.display = 'none'; return; }
+  if (!sdocs) buildIndex();
+  const terms = q.split(/\s+/).filter(t => t.length > 0);
+  const found = [];
+  sdocs.forEach(d => {
+    if (!terms.every(t => d.f.indexOf(t) >= 0)) return;
+    let score = 0; terms.forEach(t => { if (d.ft.indexOf(t) >= 0) score += 20; let i = d.f.indexOf(t), c = 0; while (i >= 0 && c < 50) { c++; i = d.f.indexOf(t, i + t.length); } score += c; });
+    found.push([score, d]);
+  });
+  found.sort((x, y) => y[0] - x[0]);
+  sres.style.display = 'block';
+  if (!found.length) { const n = document.createElement('div'); n.className = 'none'; n.textContent = 'Nada encontrado para "' + sinput.value.trim() + '".'; sres.appendChild(n); return; }
+  found.slice(0, 40).forEach(([sc, d]) => {
+    const i = Math.max(0, d.f.indexOf(terms[0])); const from = Math.max(0, i - 50);
+    const b = document.createElement('button'); b.className = 'r';
+    const c = document.createElement('div'); c.className = 'rc'; c.textContent = WIKI.cats[d.cat].name;
+    const t = document.createElement('div'); t.className = 'rt'; t.textContent = d.title;
+    const sn = document.createElement('div'); sn.className = 'rs'; sn.textContent = (from > 0 ? '… ' : '') + d.txt.slice(from, from + 150) + ' …';
+    b.appendChild(c); b.appendChild(t); b.appendChild(sn);
+    b.onclick = () => { sres.style.display = 'none'; show(d.cat, d.id, true); clearMarks(); const m = markTerms(document.getElementById(d.id), terms); if (m) setTimeout(() => m.scrollIntoView({ block: 'center' }), 80); };
+    sres.appendChild(b);
+  });
+}
+let stimer = 0;
+sinput.addEventListener('input', () => { clearTimeout(stimer); stimer = setTimeout(runSearch, 150); });
+sinput.addEventListener('keydown', e => { if (e.key === 'Enter') { const f = sres.querySelector('.r'); if (f) f.click(); } if (e.key === 'Escape') { sres.style.display = 'none'; sinput.blur(); } });
+sinput.addEventListener('focus', () => { if (sinput.value.trim().length >= 2) runSearch(); });
+sclear.onclick = () => { sinput.value = ''; clearMarks(); runSearch(); sinput.focus(); };
+document.addEventListener('click', e => { if (!e.target.closest('#sbox') && !e.target.closest('#sres')) sres.style.display = 'none'; });
+addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); sinput.focus(); sinput.select(); } });
 fromHash();
 
 // Tables wider than the column: on screens wide enough, let the text wrap instead of scrolling sideways.
