@@ -148,7 +148,7 @@ aside.toc{display:none!important}
 .tile .tname{font-family:"Cinzel",Georgia,serif;font-size:1.1rem;letter-spacing:.02em}
 .tile .tblurb{color:var(--fg-dim);font-size:.9rem;line-height:1.35}
 .tile .tcount{color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
-#catbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0 8px;margin-bottom:14px}
+#catbar{position:sticky;top:56px;z-index:20;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0 8px;margin-bottom:14px}
 #catbar .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #catbar .back{all:unset;cursor:pointer;padding:8px 14px;border-radius:9px;background:var(--accent);color:#14151b;font-weight:600}
 #catbar .cname{font-family:"Cinzel",Georgia,serif;font-size:1.2rem}
@@ -165,3 +165,17 @@ aside.toc{display:none!important}
 #chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 #chips button{all:unset;cursor:pointer;padding:4px 10px;border-radius:999px;border:1px solid var(--border);color:var(--fg-dim);font-size:.78rem;background:transparent}
 #chips button.on{background:var(--accent-2);color:#fff;border-color:transparent}
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:56px;background:var(--bg);z-index:40;border-bottom:1px solid var(--border)}
+#sbox{position:fixed;top:10px;left:64px;right:10px;max-width:560px;z-index:60}
+#sbox input{width:100%;height:44px;box-sizing:border-box;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--fg);padding:0 40px 0 14px;font-size:1rem}
+#sbox input:focus{outline:2px solid var(--accent);border-color:transparent}
+#sclear{position:absolute;right:4px;top:4px;width:36px;height:36px;border:0;background:none;color:var(--fg-dim);font-size:1.3rem;cursor:pointer;display:none}
+#sres{position:fixed;top:60px;left:64px;right:10px;max-width:560px;max-height:70vh;overflow-y:auto;z-index:59;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 40px #0009;display:none}
+#sres .r{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--border);background:none;color:var(--fg);cursor:pointer;padding:10px 14px}
+#sres .r:hover,#sres .r:focus-visible{background:var(--surface-2)}
+#sres .rc{font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+#sres .rt{font-family:"Cinzel",Georgia,serif;font-size:1rem;margin:2px 0}
+#sres .rs{font-size:.84rem;color:var(--fg-dim);line-height:1.35}
+#sres .none{padding:14px;color:var(--fg-dim)}
+#sres b{color:var(--fg)}
+mark.sh{background:#ffe94d;color:#111;border-radius:3px;padding:0 1px;scroll-margin-top:120px}
