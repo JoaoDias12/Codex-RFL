@@ -1,4 +1,4 @@
-:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.wraptable td,.wraptable th{white-space:normal;vertical-align:top}.wraptable td.name{min-width:110px}.wraptable td.notes{min-width:0}.table-wrap table.wraptable{min-width:0}
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.wraptable td,.wraptable th{white-space:normal;vertical-align:top}.wraptable td.name{min-width:110px}.wraptable td.notes{min-width:0}.table-wrap table.wraptable{min-width:0}img.mon{image-rendering:pixelated}td img.mon{width:64px;height:64px;object-fit:contain}
 
 /* layout: sticky torch-lit nav + stacked codex sections; bestiary grouped by floor banners */
 :root{
@@ -179,3 +179,23 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:56px;backgrou
 #sres .none{padding:14px;color:var(--fg-dim)}
 #sres b{color:var(--fg)}
 mark.sh{background:#ffe94d;color:#111;border-radius:3px;padding:0 1px;scroll-margin-top:120px}
+
+@media (max-width:700px){
+.table-wrap table.wraptable{display:block;min-width:0!important;width:100%}
+.wraptable thead{display:none}.wraptable tbody{display:block}
+.wraptable tr[data-mon]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px;padding:12px;border-bottom:1px solid var(--border)}
+.wraptable tr[data-mon] td{display:block;border:0;padding:3px 0;min-width:0}
+.wraptable tr[data-mon] td.name,.wraptable tr[data-mon] td.notes{grid-column:1/-1}
+.wraptable tr[data-mon] td:nth-child(n+2):not(.notes)::before{display:block;font:11px/1.3 sans-serif;color:var(--fg-dim)}
+.wraptable tr[data-mon] td:nth-child(2)::before{content:"Tipo"}
+.wraptable tr[data-mon] td:nth-child(3)::before{content:"Elemento"}
+.wraptable tr[data-mon] td:nth-child(4)::before{content:"Vida"}
+.wraptable tr[data-mon] td:nth-child(5)::before{content:"Força"}
+.wraptable tr[data-mon] td:nth-child(6)::before{content:"Defesa"}
+.wraptable tr[data-mon] td:nth-child(7)::before{content:"Magia"}
+.wraptable tr[data-mon] td:nth-child(8)::before{content:"Resist."}
+.wraptable tr[data-mon] td:nth-child(9)::before{content:"Veloc."}
+.wraptable tr[data-mon] td:nth-child(10)::before{content:"Cristais"}
+.wraptable tr[data-mon] td:nth-child(11)::before{content:"Essência";display:block;font:11px/1.3 sans-serif;color:var(--fg-dim)}
+}
+.table-wrap.drag{cursor:grab}

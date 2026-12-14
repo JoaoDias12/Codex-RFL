@@ -165,30 +165,7 @@ document.getElementById("pillars-grid").innerHTML = PILLARS.map(p => `
 (document.getElementById("dev-pills") || {}).innerHTML = DEV_STATUS.map(d =>
   `<span class="pill ${d[1]?'done':'pending'}">${d[0]}</span>`).join("");
 
-const byFloor = {};
-MONSTERS.forEach(m => { (byFloor[m[0]] ||= []).push(m); });
 
-document.getElementById("bestiary-body").innerHTML = Object.keys(byFloor).sort((a,b)=>a-b).map(floor => {
-  const info = FLOOR_INFO[floor];
-  const rows = byFloor[floor].map(m => {
-    const [,name,rank,cat,hp,str,def,mag,res,spd,cmin,cmax,notes] = m;
-    return `<tr>
-      <td class="name">${name}</td>
-      <td>${rankBadge(rank)}</td>
-      <td class="cat ${cat}">${cat}</td>
-      <td class="mono">${hp}</td><td class="mono">${str}</td><td class="mono">${def}</td>
-      <td class="mono">${mag}</td><td class="mono">${res}</td><td class="mono">${spd}</td>
-      <td class="mono">${cmin}-${cmax}</td>
-      <td class="notes">${notes}</td>
-    </tr>`;
-  }).join("");
-  return `
-    <div class="floor-banner"><h3>Andar ${floor} — ${info[0]}</h3><span class="range">${info[1]}</span></div>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Nome</th><th>Rank</th><th>Categoria</th><th>HP</th><th>STR</th><th>DEF</th><th>MAG</th><th>RES</th><th>SPD</th><th>Cristais</th><th>Notas</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table></div>`;
-}).join("");
 
 
 (function(){
@@ -200,7 +177,7 @@ document.getElementById("bestiary-body").innerHTML = Object.keys(byFloor).sort((
   });
 })();
 
-const WIKI = {"cats": {"comecar": {"name": "Começar", "sections": [["lore", "Lore: a história do mundo"], ["tutorial-geral", "Como jogar: do primeiro dia ao primeiro mês"], ["tutorial-racas", "Jogando com cada raça"], ["tutorial-classes", "Jogando com cada classe"], ["tutorial-matriz", "Todos os caminhos: raça x classe"], ["tutorial-receitas", "A receita de cada classe: itens, essências e treino"], ["gameloop", "Como Jogar Agora"]]}, "personagem": {"name": "Personagem", "sections": [["races", "Raças"], ["perks-racas", "Perks de cada raça"], ["linhas-raciais", "Linhas raciais: contratos, tatuagens e caminhos"], ["linhas-inspiracoes", "Inspirações das linhas"], ["personagem2", "Linhas raciais: regras novas"], ["pillars", "Os 3 Pilares de Status"], ["substats-open", "Sub-status abertos (via essência)"], ["damage-model", "Filosofia de Dano: Corte, Osso e Sangramento"], ["leveling", "Leveling &amp; XP"], ["rank", "Sistema de Rank &amp; Power Budget"], ["aptidoes", "Talentos de ofício e de atributo"], ["proficiencia", "Proficiência e talento"], ["treinos", "Treinos: corpo e mente, um pouco por dia"], ["builds", "Builds por classe"], ["espiritos", "Magia só para humanos, espíritos para os outros"], ["needs", "Necessidades &amp; Sono"], ["expedicoes", "Expedições, necessidades, feridas e poções"], ["progression", "Sistemas do Jogador"]]}, "combate": {"name": "Combate e magia", "sections": [["combat", "Labirinto &amp; Combate"], ["tabuleiro", "Combate em tabuleiro"], ["proposta", "Combate por zonas, ofícios e minigames"], ["combate2", "Combate: golpes, esquiva, leitura e aliados"], ["ritmo", "Ritmo e leitura da batalha"], ["variacoes", "Monstros e essências por andar"], ["magias", "Lista de magias"], ["cura-magia", "Cura, poção, cajado, magia e mana"], ["status-elementais", "Status elementais"], ["habilidades-elemento", "Habilidades de elemento"], ["dificuldade", "Dificuldade: povos a 75%, monstros +15%"], ["bestiary", "Bestiário — Andares 1 a 5"]]}, "itens": {"name": "Itens e equipamento", "sections": [["conteudo", "Conteúdo do jogo, em números"], ["itens-numerados", "Itens numerados: os especiais"], ["essencias", "Essências: lista completa"], ["itens-comuns", "Itens comuns"], ["pecas-monstros", "Peças de monstros (drops)"], ["equipamento", "Equipamento completo, peso e pontos fracos"], ["itens2", "Mochila, equipamento e drops"], ["livros-secretos", "Livros de habilidade secreta: qual livro dá o quê"]]}, "oficios": {"name": "Ofícios e comércio", "sections": [["oficios", "Ofícios: como jogar de ferreiro e dos outros"], ["oficios2", "Metais, ligas, ateliês e lojas"], ["comerciante", "O comerciante: certificado e revenda"], ["precos", "Preços médios e a economia do reino"], ["economia2", "Economia revisada"], ["agiota", "Agiotas e dívidas"]]}, "labirinto": {"name": "Labirinto", "sections": [["lab2", "Labirinto: caverna, luz, ruptura e grupo"], ["labirinto-vivo", "Labirinto vivo: conversa, grupo, morte e combate"], ["grupo-divisao", "Grupo: divisão de cristais, itens e essências"], ["calendario", "Calendário e relógios"], ["mapa-papel", "Mapa mental, papel e tinta"], ["habilidades-campo", "Habilidades de campo"], ["comercio-npc", "Comércio no Labirinto: sem mercado"], ["log2", "Modo Log: perigo e aposentadoria"]]}, "cidade": {"name": "Cidade e pessoas", "sections": [["city", "Cidade &amp; Distritos"], ["mundo-vivo", "O mundo vivo: 1000 pessoas, casas e o seu save"], ["cidade2", "Cidade: lugares, horários e pessoas"], ["quartos", "Taverna e hospedaria: alugar um quarto"], ["mestres", "Conversar e aprender com quem atende"], ["interiores", "Mapa, interiores e terrenos"], ["palavras", "Palavras-chave e respostas"], ["social", "Amizade, presentes e ajuda"], ["vidas-civis", "Vidas além da aventura"], ["livelihood", "Profissões &amp; Propriedades"], ["crime", "Crime, PK &amp; Investigação"]]}, "interface": {"name": "Interface", "sections": [["tela-deitada", "Jogo deitado: telas e controles"], ["ui", "Telas, caixas e botões"], ["controles", "Tamanho dos controles"], ["audio", "Som e música"]]}}};
+const WIKI = {"cats": {"comecar": {"name": "Começar", "sections": [["lore", "Lore: a história do mundo"], ["tutorial-geral", "Como jogar: do primeiro dia ao primeiro mês"], ["tutorial-racas", "Jogando com cada raça"], ["tutorial-classes", "Jogando com cada classe"], ["tutorial-matriz", "Todos os caminhos: raça x classe"], ["tutorial-receitas", "A receita de cada classe: itens, essências e treino"]]}, "personagem": {"name": "Personagem", "sections": [["races", "Raças"], ["perks-racas", "Perks de cada raça"], ["linhas-raciais", "Linhas raciais: contratos, tatuagens e caminhos"], ["personagem2", "Linhas raciais: pontos e companheiros"], ["pillars", "Os 3 Pilares de Status"], ["substats-open", "Sub-status abertos (via essência)"], ["damage-model", "Filosofia de Dano: Corte, Osso e Sangramento"], ["leveling", "Leveling &amp; XP"], ["rank", "Sistema de Rank &amp; Power Budget"], ["aptidoes", "Talentos de ofício e de atributo"], ["proficiencia", "Proficiência e talento"], ["treinos", "Treinos: corpo e mente, um pouco por dia"], ["builds", "Builds por classe"], ["espiritos", "Magia só para humanos, espíritos para os outros"], ["needs", "Necessidades &amp; Sono"], ["expedicoes", "Expedições, necessidades, feridas e poções"]]}, "combate": {"name": "Combate e magia", "sections": [["tabuleiro", "Combate em tabuleiro"], ["proposta", "Combate por zonas, ofícios e minigames"], ["combate2", "Combate: golpes, esquiva, leitura e aliados"], ["ritmo", "Ritmo e leitura da batalha"], ["magias", "Lista de magias"], ["cura-magia", "Cura, poção, cajado, magia e mana"], ["status-elementais", "Status elementais"], ["habilidades-elemento", "Habilidades de elemento"]]}, "inimigos": {"name": "Inimigos", "sections": [["inimigos-andar-1", "Inimigos do andar 1"], ["inimigos-andar-2", "Inimigos do andar 2"], ["inimigos-andar-3", "Inimigos do andar 3"], ["inimigos-andar-4", "Inimigos do andar 4"], ["inimigos-andar-5", "Inimigos do andar 5"], ["inimigos-andar-6", "Inimigos do andar 6"], ["inimigos-andar-7", "Inimigos do andar 7"], ["inimigos-andar-8", "Inimigos do andar 8"], ["inimigos-andar-9", "Inimigos do andar 9"], ["inimigos-andar-10", "Inimigos do andar 10"]]}, "itens": {"name": "Itens e equipamento", "sections": [["conteudo", "Conteúdo do jogo, em números"], ["itens-numerados", "Itens numerados: os especiais"], ["essencias", "Essências: lista completa"], ["itens-comuns", "Itens comuns"], ["pecas-monstros", "Peças de monstros (drops)"], ["equipamento", "Equipamento completo, peso e pontos fracos"], ["itens2", "Mochila, equipamento e drops"], ["livros-secretos", "Livros de habilidade secreta: qual livro dá o quê"]]}, "oficios": {"name": "Ofícios e comércio", "sections": [["oficios", "Ofícios: como jogar de ferreiro e dos outros"], ["oficios2", "Metais, ligas, ateliês e lojas"], ["comerciante", "O comerciante: certificado e revenda"], ["precos", "Preços médios e a economia do reino"], ["economia2", "Cristais e câmbio"], ["agiota", "Agiotas e dívidas"]]}, "labirinto": {"name": "Labirinto", "sections": [["lab2", "Labirinto: caverna, luz, ruptura e grupo"], ["labirinto-vivo", "Labirinto vivo: conversa, grupo, morte e combate"], ["grupo-divisao", "Grupo: divisão de cristais, itens e essências"], ["calendario", "Calendário e relógios"], ["mapa-papel", "Mapa mental, papel e tinta"], ["habilidades-campo", "Habilidades de campo"], ["comercio-npc", "Comércio no Labirinto: sem mercado"], ["log2", "Modo Log: perigo e aposentadoria"]]}, "cidade": {"name": "Cidade e pessoas", "sections": [["city", "Cidade &amp; Distritos"], ["mundo-vivo", "O mundo vivo: 1000 pessoas, casas e o seu save"], ["cidade2", "Cidade: lugares, horários e pessoas"], ["quartos", "Taverna e hospedaria: alugar um quarto"], ["mestres", "Conversar e aprender com quem atende"], ["interiores", "Mapa, interiores e terrenos"], ["palavras", "Palavras-chave e respostas"], ["social", "Amizade, presentes e ajuda"], ["vidas-civis", "Vidas além da aventura"], ["livelihood", "Profissões &amp; Propriedades"], ["crime", "Crime, PK &amp; Investigação"]]}, "interface": {"name": "Interface", "sections": [["controles", "Tamanho dos controles"], ["audio", "Som e música"]]}}};
 const secEls = Array.from(document.querySelectorAll('main > section[data-cat]'));
 const homeEl = document.getElementById('home'), bar = document.getElementById('catbar'), chips = document.getElementById('chips');
 let curCat = 'home', curSec = '';
@@ -254,7 +231,7 @@ const fold = t => t.split('').map(c => { const d = c.normalize('NFD'); return d.
 const secTitle = {}; Object.keys(WIKI.cats).forEach(cid => WIKI.cats[cid].sections.forEach(([id, t]) => { secTitle[id] = [cid, t]; }));
 let sdocs = null;
 function buildIndex() {
-  sdocs = secEls.filter(el => secTitle[el.id]).map(el => { const txt = el.textContent.replace(/\s+/g, ' ').trim(); return { id: el.id, cat: secTitle[el.id][0], title: secTitle[el.id][1], txt: txt, f: fold(txt), ft: fold(secTitle[el.id][1]) }; });
+  sdocs = secEls.filter(el => secTitle[el.id]).map(el => { const txt = el.textContent.replace(/\s+/g, ' ').trim(); return { id: el.id, cat: secTitle[el.id][0], title: secTitle[el.id][1], txt: txt, f: fold(txt), ft: fold(secTitle[el.id][1]), mons: Array.from(el.querySelectorAll('[data-mon]')).map(r => fold(r.dataset.mon)) }; });
 }
 function clearMarks() {
   document.querySelectorAll('mark.sh').forEach(m => { const p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); });
@@ -285,7 +262,7 @@ function runSearch() {
   const found = [];
   sdocs.forEach(d => {
     if (!terms.every(t => d.f.indexOf(t) >= 0)) return;
-    let score = 0; terms.forEach(t => { if (d.ft.indexOf(t) >= 0) score += 20; let i = d.f.indexOf(t), c = 0; while (i >= 0 && c < 50) { c++; i = d.f.indexOf(t, i + t.length); } score += c; });
+    let score = 0; if (terms.every(t => d.ft.indexOf(t) >= 0)) score += 1000 - d.ft.length + (d.ft.indexOf(q) === 0 ? 500 : 0); if (d.mons.some(n => n.indexOf(q) >= 0)) score += 600; terms.forEach(t => { if (d.ft.indexOf(t) >= 0) score += 20; let i = d.f.indexOf(t), c = 0; while (i >= 0 && c < 50) { c++; i = d.f.indexOf(t, i + t.length); } score += c; });
     found.push([score, d]);
   });
   found.sort((x, y) => y[0] - x[0]);
@@ -319,3 +296,12 @@ function fitTables() {
   });
 }
 fitTables(); setTimeout(fitTables, 600); addEventListener('load', fitTables); addEventListener('resize', fitTables);
+
+(function(){
+var w=null,x=0,l=0;
+function mark(){document.querySelectorAll('.table-wrap').forEach(function(e){e.classList.toggle('drag',e.scrollWidth>e.clientWidth+2)})}
+addEventListener('pointerdown',function(e){var t=e.pointerType==='mouse'&&e.button===0&&e.target.closest('.table-wrap.drag');if(t){w=t;x=e.clientX;l=t.scrollLeft}});
+addEventListener('pointermove',function(e){if(w){w.scrollLeft=l-(e.clientX-x);e.preventDefault()}});
+addEventListener('pointerup',function(){w=null});
+addEventListener('pointerover',mark);addEventListener('resize',mark);
+})();
